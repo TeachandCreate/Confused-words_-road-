@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confused Words ЕГЭ - Интерактивное обучение</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 50%, #d4fc79 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .spring-petals {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: url("image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 0C10 0 0 10 0 15C0 18 3 20 5 20C7 20 10 15 10 15C10 15 13 20 15 20C17 20 20 18 20 15C20 10 10 0 10 0Z' fill='%23ffb7c5' opacity='0.6'/%3E%3C/svg%3E") no-repeat center;
+            background-size: contain;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall 8s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) translateX(100px);
+                opacity: 0;
+            }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+        }
+        
+        .word-card {
+            cursor: pointer;
+        }
+        
+        .word-card .image-container {
+            width: 100%;
+            height: 320px;
+            background: linear-gradient(180deg, #fef3c7 0%, #fff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+        
+        .word-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .word-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .audio-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.5);
+        }
+        
+        .audio-btn.playing {
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .quiz-option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 10px;
+        }
+        
+        .quiz-option:hover {
+            border-color: #667eea;
+            background: #f0f0ff;
+        }
+        
+        .quiz-option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .quiz-option.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e9ecef;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .game-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .game-card.matched {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+        
+        .game-card.selected {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .usage-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .word-highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f00;
+            animation: confettiFall 3s linear forwards;
+            z-index: 100;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        .nav-menu {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 20;
+        }
+        
+        .nav-item {
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header-title {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .fill-blank {
+            display: inline-block;
+            min-width: 100px;
+            border-bottom: 2px solid #667eea;
+            text-align: center;
+            padding: 5px 10px;
+            margin: 0 5px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        .score-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 25px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .score-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #667eea;
+        }
+        
+        .flashcard {
+            perspective: 1000px;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto;
+        }
+        
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .flashcard-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .flashcard-back {
+            background: white;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+        
+        .emoji-match {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .game-illustration {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <!-- Spring petals decoration -->
+    <div id="petalsContainer"></div>
+    
+    <!-- Score Panel -->
+    <div class="score-panel">
+        <span class="text-gray-600 font-semibold">🏆 Счёт:</span>
+        <span class="score-value" id="totalScore">0</span>
+    </div>
+    
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 header-title drop-shadow-lg">
+                🛤️ Confused Words ЕГЭ
+            </h1>
+            <p class="text-white text-lg md:text-xl opacity-90 header-title">
+                way • road • path • track • route
+            </p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-menu flex flex-wrap justify-center gap-2 mb-8">
+            <div class="nav-item active" data-section="cards">📚 Карточки</div>
+            <div class="nav-item" data-section="games">🎮 Игры</div>
+            <div class="nav-item" data-section="usage">💡 Разница</div>
+        </nav>
+
+        <!-- Cards Section -->
+        <section id="cards" class="section active">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Way -->
+                <div class="card word-card">
+                    <div class="image-container">
+                        <img src="https://image.qwenlm.ai/public_source/b3db704b-9645-4d57-9b12-e83317275ba4/1bf3f5fc8-1005-4939-9c50-30216a2cefd0.png" alt="way">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-7xl font-black text-purple-700">WAY</h3>
+                            <button class="audio-btn" onclick="speakWord('way', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-700 font-bold mb-2 text-2xl">путь, способ, дорога</p>
+                        <p class="text-gray-600 text-lg">Наиболее общее слово для пути или способа</p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-lg text-gray-500 italic">"This is the way to the station."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Road -->
+                <div class="card word-card">
+                    <div class="image-container">
+                        <img src="https://image.qwenlm.ai/public_source/b3db704b-9645-4d57-9b12-e83317275ba4/17bac9606-6984-4912-9f6b-8c3c30616703.png" alt="road">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-7xl font-black text-purple-700">ROAD</h3>
+                            <button class="audio-btn" onclick="speakWord('road', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-700 font-bold mb-2 text-2xl">дорога, проезжая часть</p>
+                        <p class="text-gray-600 text-lg">Для движения автомобилей между городами</p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-lg text-gray-500 italic">"The road to the city is very long."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Path -->
+                <div class="card word-card">
+                    <div class="image-container">
+                        <img src="https://image.qwenlm.ai/public_source/b3db704b-9645-4d57-9b12-e83317275ba4/1f0d057b4-223f-47d9-a3cb-d9ebe71f28bd.png" alt="path">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-7xl font-black text-purple-700">PATH</h3>
+                            <button class="audio-btn" onclick="speakWord('path', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-700 font-bold mb-2 text-2xl">тропинка, курс, маршрут</p>
+                        <p class="text-gray-600 text-lg">Узкий путь в лесу, парке или метафорический</p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-lg text-gray-500 italic">"We walked along a narrow path."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Track -->
+                <div class="card word-card">
+                    <div class="image-container">
+                        <img src="https://image.qwenlm.ai/public_source/b3db704b-9645-4d57-9b12-e83317275ba4/1934b6300-a9da-4ed0-8a3d-df90adb1d346.png" alt="track">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-7xl font-black text-purple-700">TRACK</h3>
+                            <button class="audio-btn" onclick="speakWord('track', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-700 font-bold mb-2 text-2xl">дорожка, путь, след</p>
+                        <p class="text-gray-600 text-lg">Для спорта или транспорта (ж/д путь)</p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-lg text-gray-500 italic">"The train tracks run across the country."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route -->
+                <div class="card word-card">
+                    <div class="image-container">
+                        <img src="https://image.qwenlm.ai/public_source/b3db704b-9645-4d57-9b12-e83317275ba4/1f2545319-f78e-4e9e-bc77-467dc9a6a7ff.png" alt="route">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <h3 class="text-7xl font-black text-purple-700">ROUTE</h3>
+                            <button class="audio-btn" onclick="speakWord('route', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-gray-700 font-bold mb-2 text-2xl">маршрут, путь</p>
+                        <p class="text-gray-600 text-lg">Заранее запланированный путь для путешествий</p>
+                        <div class="mt-3 pt-3 border-t border-gray-200">
+                            <p class="text-lg text-gray-500 italic">"What is the best route to the airport?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Games Section -->
+        <section id="games" class="section">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-white text-center mb-6 header-title">🎮 Игровые активности</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('flashcards')">
+                        <div class="text-6xl mb-4">📇</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">FLASHCARDS</h3>
+                        <p class="text-gray-600">Карточки для запоминания</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('match')">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">MATCH</h3>
+                        <p class="text-gray-600">Сопоставь эмодзи со словом</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('quiz')">
+                        <div class="text-6xl mb-4">❓</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">QUIZ</h3>
+                        <p class="text-gray-600">Тест с выбором ответа</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('memory')">
+                        <div class="text-6xl mb-4">🧩</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">MEMORY</h3>
+                        <p class="text-gray-600">Игра на память (найди пары)</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('sorting')">
+                        <div class="text-6xl mb-4">🎯</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">SORTING</h3>
+                        <p class="text-gray-600">Соедини слово с определением</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('spelling')">
+                        <div class="text-6xl mb-4">✍️</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">SPELLING</h3>
+                        <p class="text-gray-600">Напиши слово правильно</p>
+                    </div>
+                    <div class="card p-6 text-center cursor-pointer hover:shadow-2xl" onclick="startGame('sentences')">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h3 class="text-2xl font-bold text-purple-700 mb-2">SENTENCES</h3>
+                        <p class="text-gray-600">Вставь слово в предложение</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="gameArea" class="card p-8 hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-2xl font-bold text-purple-700" id="gameTitle">Game</h3>
+                    <div>
+                        <span class="text-gray-600 mr-4">Раунд: <span id="gameRound">1</span></span>
+                        <span class="text-gray-600 mr-4">Счёт: <span id="gameScore" class="font-bold">0</span></span>
+                        <button class="btn-secondary" onclick="closeGame()">Закрыть</button>
+                    </div>
+                </div>
+                <div id="gameContent"></div>
+            </div>
+        </section>
+
+        <!-- Usage Section -->
+        <section id="usage" class="section">
+            <div class="card p-8 max-w-5xl mx-auto">
+                <h2 class="text-3xl font-bold text-purple-700 mb-6 text-center">💡 Разница в употреблении слов</h2>
+                
+                <div class="usage-box">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">1️⃣ WAY</h3>
+                    <p class="text-gray-700 mb-3 text-lg">
+                        <span class="word-highlight text-2xl">Значение:</span> наиболее общее слово для обозначения пути, маршрута или направления. Оно может также означать способ или метод выполнения чего-то.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• We need to find a <strong>way</strong> to solve this problem.</p>
+                        <p class="text-gray-600 text-lg">— Нам нужно найти способ решить эту проблему.</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• This is the <strong>way</strong> to the station.</p>
+                        <p class="text-gray-600 text-lg">— Это путь к станции.</p>
+                    </div>
+                    <p class="text-gray-700 text-lg">💡 <strong>Как запомнить:</strong> Way — это общее слово для пути или направления, а также способ.</p>
+                </div>
+
+                <div class="usage-box">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">2️⃣ ROAD</h3>
+                    <p class="text-gray-700 mb-3 text-lg">
+                        <span class="word-highlight text-2xl">Значение:</span> дорога, специально предназначенная для движения автомобилей и пешеходов. Чаще всего используется для описания магистралей и дорог между городами.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• The <strong>road</strong> to the city is very long.</p>
+                        <p class="text-gray-600 text-lg">— Дорога в город очень длинная.</p>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• She lives on a quiet <strong>road</strong>.</p>
+                        <p class="text-gray-600 text-lg">— Она живёт на тихой улице.</p>
+                    </div>
+                    <p class="text-gray-700 text-lg">💡 <strong>Как запомнить:</strong> Road — это дорога для машин и пешеходов, важная для перемещения между точками. 🚗</p>
+                </div>
+
+                <div class="usage-box">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">3️⃣ PATH</h3>
+                    <p class="text-gray-700 mb-3 text-lg">
+                        <span class="word-highlight text-2xl">Значение:</span> тропинка, узкий путь, часто в лесу, парке или в сельской местности. Также может означать курс или направление жизни.
+                    </p>
+                    <div class="bg-green-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• We walked along a narrow <strong>path</strong> in the forest.</p>
+                        <p class="text-gray-600 text-lg">— Мы шли по узкой тропинке в лесу.</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• She's on the <strong>path</strong> to success.</p>
+                        <p class="text-gray-600 text-lg">— Она на пути к успеху.</p>
+                    </div>
+                    <p class="text-gray-700 text-lg">💡 <strong>Как запомнить:</strong> Path — это тропинка, неширокий путь в природной обстановке или метафорический путь. 🥾</p>
+                </div>
+
+                <div class="usage-box">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">4️⃣ TRACK</h3>
+                    <p class="text-gray-700 mb-3 text-lg">
+                        <span class="word-highlight text-2xl">Значение:</span> дорожка или полоса для движения, особенно для спорта или транспорта, например, железнодорожный путь. Также может означать следы или маршрут движения.
+                    </p>
+                    <div class="bg-orange-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• The train <strong>tracks</strong> run across the country.</p>
+                        <p class="text-gray-600 text-lg">— Железнодорожные пути проходят через страну.</p>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• She's running on the <strong>track</strong>.</p>
+                        <p class="text-gray-600 text-lg">— Она бегает по дорожке (на спортивном стадионе).</p>
+                    </div>
+                    <p class="text-gray-700 text-lg">💡 <strong>Как запомнить:</strong> Track — это путь для движения транспорта или для спорта. 🚂🏃</p>
+                </div>
+
+                <div class="usage-box">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">5️⃣ ROUTE</h3>
+                    <p class="text-gray-700 mb-3 text-lg">
+                        <span class="word-highlight text-2xl">Значение:</span> маршрут, путь, который обычно заранее планируется, особенно для путешествий или доставки.
+                    </p>
+                    <div class="bg-red-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• What is the best <strong>route</strong> to the airport?</p>
+                        <p class="text-gray-600 text-lg">— Какой лучший маршрут в аэропорт?</p>
+                    </div>
+                    <div class="bg-red-50 p-4 rounded-lg mb-3">
+                        <p class="text-gray-700 text-lg">• They followed a new <strong>route</strong> through the mountains.</p>
+                        <p class="text-gray-600 text-lg">— Они следовали новым маршрутом через горы.</p>
+                    </div>
+                    <p class="text-gray-700 text-lg">💡 <strong>Как запомнить:</strong> Route — это заранее выбранный и организованный путь для перемещения. 🗺️</p>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-6 mt-8">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4">🎯 Краткое резюме!</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-purple-700">WAY 🧭</p>
+                            <p class="text-gray-700">Общее слово для пути или способа</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-blue-700">ROAD 🚗</p>
+                            <p class="text-gray-700">Дорога для машин между городами</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-green-700">PATH 🥾</p>
+                            <p class="text-gray-700">Тропинка в лесу или метафорический путь</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <p class="text-2xl font-bold text-orange-700">TRACK 🚂</p>
+                            <p class="text-gray-700">Ж/д путь или спортивная дорожка</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg md:col-span-2">
+                            <p class="text-2xl font-bold text-red-700">ROUTE 🗺️</p>
+                            <p class="text-gray-700">Заранее запланированный маршрут</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Fisher-Yates shuffle function for better randomization
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Create spring petals
+        function createPetals() {
+            const container = document.getElementById('petalsContainer');
+            for (let i = 0; i < 15; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'spring-petals';
+                petal.style.left = Math.random() * 100 + 'vw';
+                petal.style.animationDelay = Math.random() * 8 + 's';
+                petal.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                container.appendChild(petal);
+            }
+        }
+        
+        createPetals();
+
+        // Word data - 5 words
+        const wordData = [
+            { word: "way", translation: "путь, способ, дорога", emoji: "🧭", definition: "Наиболее общее слово для пути или способа", illustration: "🧭" },
+            { word: "road", translation: "дорога, проезжая часть", emoji: "🚗", definition: "Для движения автомобилей между городами", illustration: "🛣️" },
+            { word: "path", translation: "тропинка, курс, маршрут", emoji: "🥾", definition: "Узкий путь в лесу или метафорический", illustration: "🌲" },
+            { word: "track", translation: "дорожка, путь, след", emoji: "🚂", definition: "Для спорта или транспорта (ж/д путь)", illustration: "🏃" },
+            { word: "route", translation: "маршрут, путь", emoji: "🗺️", definition: "Заранее запланированный путь", illustration: "📍" }
+        ];
+
+        // Quiz questions - shuffled each time
+        const quizQuestionsBase = [
+            {
+                question: "We need to find a _____ to solve this problem.",
+                options: ["road", "track", "path", "way"],
+                correct: 3,
+                illustration: "💡"
+            },
+            {
+                question: "The _____ to the city is very long.",
+                options: ["way", "road", "path", "track"],
+                correct: 1,
+                illustration: "🚗"
+            },
+            {
+                question: "We walked along a narrow _____ in the forest.",
+                options: ["road", "track", "path", "route"],
+                correct: 2,
+                illustration: "🌲"
+            },
+            {
+                question: "The train _____ run across the country.",
+                options: ["roads", "tracks", "paths", "routes"],
+                correct: 1,
+                illustration: "🚂"
+            },
+            {
+                question: "What is the best _____ to the airport?",
+                options: ["way", "road", "path", "route"],
+                correct: 3,
+                illustration: "✈️"
+            },
+            {
+                question: "She's on the _____ to success.",
+                options: ["road", "track", "path", "route"],
+                correct: 2,
+                illustration: "⭐"
+            },
+            {
+                question: "She lives on a quiet _____.",
+                options: ["way", "road", "path", "track"],
+                correct: 1,
+                illustration: "🏡"
+            },
+            {
+                question: "She's running on the _____.",
+                options: ["way", "road", "path", "track"],
+                correct: 3,
+                illustration: "🏃"
+            },
+            {
+                question: "They followed a new _____ through the mountains.",
+                options: ["way", "road", "path", "route"],
+                correct: 3,
+                illustration: "🏔️"
+            },
+            {
+                question: "This is the _____ to the station.",
+                options: ["way", "road", "path", "track"],
+                correct: 0,
+                illustration: "🚉"
+            }
+        ];
+
+        // Sentence fill-in questions - shuffled each time
+        const sentenceQuestionsBase = [
+            { sentence: "We need to find a ___ to solve this.", answer: "way", illustration: "💡" },
+            { sentence: "The ___ to the city is very long.", answer: "road", illustration: "🚗" },
+            { sentence: "We walked along a narrow ___ in the forest.", answer: "path", illustration: "🌲" },
+            { sentence: "The train ___ run across the country.", answer: "tracks", illustration: "🚂" },
+            { sentence: "What is the best ___ to the airport?", answer: "route", illustration: "✈️" },
+            { sentence: "She's on the ___ to success.", answer: "path", illustration: "⭐" },
+            { sentence: "She lives on a quiet ___.", answer: "road", illustration: "🏡" },
+            { sentence: "She's running on the ___.", answer: "track", illustration: "🏃" },
+            { sentence: "They followed a new ___ through the mountains.", answer: "route", illustration: "🏔️" },
+            { sentence: "This is the ___ to the station.", answer: "way", illustration: "🚉" }
+        ];
+
+        // State variables
+        let totalScore = 0;
+        let currentGame = null;
+        let gameScore = 0;
+        let gameRound = 1;
+
+        // Navigation
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(item.dataset.section).classList.add('active');
+            });
+        });
+
+        // Text-to-Speech
+        function speakWord(word, btn) {
+            if ('speechSynthesis' in window) {
+                btn.classList.add('playing');
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.8;
+                utterance.onend = () => btn.classList.remove('playing');
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Ваш браузер не поддерживает синтез речи');
+            }
+        }
+
+        // Update total score
+        function updateTotalScore(points) {
+            totalScore += points;
+            document.getElementById('totalScore').textContent = totalScore;
+            
+            const scorePanel = document.querySelector('.score-panel');
+            if (points > 0) {
+                scorePanel.style.background = 'rgba(212, 237, 218, 0.95)';
+            } else {
+                scorePanel.style.background = 'rgba(248, 215, 218, 0.95)';
+            }
+            setTimeout(() => {
+                scorePanel.style.background = 'rgba(255, 255, 255, 0.95)';
+            }, 500);
+        }
+
+        // Game functions
+        function startGame(gameType) {
+            currentGame = gameType;
+            gameScore = 0;
+            gameRound = 1;
+            document.getElementById('gameArea').classList.remove('hidden');
+            document.getElementById('gameScore').textContent = gameScore;
+            document.getElementById('gameRound').textContent = gameRound;
+            
+            const content = document.getElementById('gameContent');
+            
+            if (gameType === 'flashcards') {
+                document.getElementById('gameTitle').textContent = '📇 FLASHCARDS';
+                initFlashcards(content);
+            } else if (gameType === 'match') {
+                document.getElementById('gameTitle').textContent = '🎯 MATCH';
+                initMatch(content);
+            } else if (gameType === 'quiz') {
+                document.getElementById('gameTitle').textContent = '❓ QUIZ';
+                initQuiz(content);
+            } else if (gameType === 'memory') {
+                document.getElementById('gameTitle').textContent = '🧩 MEMORY';
+                initMemory(content);
+            } else if (gameType === 'sorting') {
+                document.getElementById('gameTitle').textContent = '🎯 SORTING';
+                initSorting(content);
+            } else if (gameType === 'spelling') {
+                document.getElementById('gameTitle').textContent = '✍️ SPELLING';
+                initSpelling(content);
+            } else if (gameType === 'sentences') {
+                document.getElementById('gameTitle').textContent = '📝 SENTENCES';
+                initSentences(content);
+            }
+        }
+
+        function closeGame() {
+            document.getElementById('gameArea').classList.add('hidden');
+            currentGame = null;
+        }
+
+        // FLASHCARDS Game
+        let currentFlashcardIndex = 0;
+        let shuffledWordData = [];
+
+        function initFlashcards(container) {
+            currentFlashcardIndex = 0;
+            shuffledWordData = shuffleArray([...wordData]);
+            showFlashcard(container);
+        }
+
+        function showFlashcard(container) {
+            if (currentFlashcardIndex >= shuffledWordData.length) {
+                container.innerHTML = `
+                    <div class="text-center">
+                        <div class="game-illustration">🎉</div>
+                        <p class="text-2xl mb-4">Все карточки просмотрены!</p>
+                        <button class="btn-primary mt-4" onclick="startGame('flashcards')">Начать снова</button>
+                    </div>`;
+                return;
+            }
+            
+            const word = shuffledWordData[currentFlashcardIndex];
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">${word.illustration}</div>
+                </div>
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="text-7xl mb-4">${word.emoji}</div>
+                            <h3 class="text-7xl font-black mb-2">${word.word.toUpperCase()}</h3>
+                            <p class="text-xl">Нажми чтобы перевернуть</p>
+                        </div>
+                        <div class="flashcard-back">
+                            <h3 class="text-6xl font-black mb-2 text-purple-700">${word.word.toUpperCase()}</h3>
+                            <p class="text-2xl mb-2">${word.translation}</p>
+                            <p class="text-gray-600 text-xl">${word.definition}</p>
+                            <button class="audio-btn mt-4" onclick="event.stopPropagation(); speakWord('${word.word}', this)">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center gap-4 mt-6">
+                    <button class="btn-secondary" onclick="prevFlashcard()">← Назад</button>
+                    <button class="btn-primary" onclick="nextFlashcard()">Вперёд →</button>
+                </div>
+            `;
+        }
+
+        function nextFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % shuffledWordData.length;
+            showFlashcard(document.getElementById('gameContent'));
+        }
+
+        function prevFlashcard() {
+            currentFlashcardIndex = (currentFlashcardIndex - 1 + shuffledWordData.length) % shuffledWordData.length;
+            showFlashcard(document.getElementById('gameContent'));
+        }
+
+        // MATCH Game
+        let selectedMatch = null;
+        let matchedCount = 0;
+
+        function initMatch(container) {
+            selectedMatch = null;
+            matchedCount = 0;
+            
+            const items = [];
+            const shuffledWords = shuffleArray([...wordData]);
+            shuffledWords.forEach((item, index) => {
+                items.push({ id: index, content: item.emoji, type: 'emoji' });
+                items.push({ id: index, content: item.word, type: 'word' });
+            });
+            
+            const shuffledItems = shuffleArray(items);
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">🎯</div>
+                    <p class="text-xl">Сопоставь эмодзи со словом!</p>
+                </div>
+                <div class="grid grid-cols-4 gap-4" id="matchGrid"></div>
+            `;
+            const grid = document.getElementById('matchGrid');
+            
+            shuffledItems.forEach((item, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'game-card';
+                cardEl.dataset.id = item.id;
+                cardEl.dataset.type = item.type;
+                cardEl.innerHTML = `<div class="text-4xl">${item.content}</div>`;
+                cardEl.onclick = () => selectMatch(cardEl, item);
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function selectMatch(cardEl, item) {
+            if (cardEl.classList.contains('matched')) return;
+            
+            if (!selectedMatch) {
+                selectedMatch = { el: cardEl, item };
+                cardEl.classList.add('selected');
+            } else {
+                if (selectedMatch.item.id === item.id && selectedMatch.item.type !== item.type) {
+                    selectedMatch.el.classList.add('matched');
+                    cardEl.classList.add('matched');
+                    selectedMatch.el.classList.remove('selected');
+                    gameScore += 10;
+                    updateTotalScore(10);
+                    matchedCount++;
+                    document.getElementById('gameScore').textContent = gameScore;
+                    
+                    if (matchedCount === wordData.length) {
+                        setTimeout(() => {
+                            alert(`🎉 Победа! Счёт: ${gameScore}`);
+                            closeGame();
+                        }, 500);
+                    }
+                } else {
+                    selectedMatch.el.classList.remove('selected');
+                    cardEl.classList.add('wrong');
+                    setTimeout(() => {
+                        cardEl.classList.remove('wrong');
+                    }, 500);
+                }
+                selectedMatch = null;
+            }
+        }
+
+        // QUIZ Game
+        let currentQuizIndex = 0;
+        let shuffledQuizQuestions = [];
+
+        function initQuiz(container) {
+            currentQuizIndex = 0;
+            shuffledQuizQuestions = shuffleArray([...quizQuestionsBase]);
+            showQuizQuestion(container);
+        }
+
+        function showQuizQuestion(container) {
+            if (currentQuizIndex >= shuffledQuizQuestions.length) {
+                container.innerHTML = `
+                    <div class="text-center">
+                        <div class="game-illustration">🏆</div>
+                        <p class="text-2xl mb-4">Тест завершён!</p>
+                        <p class="text-xl">Счёт: ${gameScore}</p>
+                        <button class="btn-primary mt-4" onclick="startGame('quiz')">Играть снова</button>
+                    </div>`;
+                return;
+            }
+            
+            const q = shuffledQuizQuestions[currentQuizIndex];
+            const shuffledOptions = shuffleArray(q.options.map((opt, idx) => ({ text: opt, original: idx })));
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">${q.illustration}</div>
+                    <p class="text-xl">Раунд ${currentQuizIndex + 1}/${shuffledQuizQuestions.length}</p>
+                </div>
+                <p class="text-2xl mb-4 text-center">${q.question}</p>
+                <div id="quizOptions"></div>
+            `;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            shuffledOptions.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'quiz-option';
+                div.textContent = item.text;
+                div.onclick = () => checkQuizAnswer(item.original, div, q.correct);
+                optionsDiv.appendChild(div);
+            });
+        }
+
+        function checkQuizAnswer(selected, element, correct) {
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach(opt => opt.style.pointerEvents = 'none');
+            
+            if (selected === correct) {
+                element.classList.add('correct');
+                gameScore += 10;
+                updateTotalScore(10);
+            } else {
+                element.classList.add('wrong');
+                options[correct].classList.add('correct');
+                updateTotalScore(-5);
+            }
+            
+            document.getElementById('gameScore').textContent = gameScore;
+            currentQuizIndex++;
+            gameRound = currentQuizIndex + 1;
+            document.getElementById('gameRound').textContent = gameRound;
+            setTimeout(() => showQuizQuestion(document.getElementById('gameContent')), 1000);
+        }
+
+        // MEMORY Game
+        let flippedCards = [];
+        let memoryMatchedPairs = 0;
+
+        function initMemory(container) {
+            flippedCards = [];
+            memoryMatchedPairs = 0;
+            
+            const cards = [];
+            const shuffledWords = shuffleArray([...wordData]);
+            shuffledWords.forEach((pair, index) => {
+                cards.push({ id: index, text: pair.word, type: 'word' });
+                cards.push({ id: index, text: pair.translation, type: 'translation' });
+            });
+            
+            const shuffledCards = shuffleArray(cards);
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">🧩</div>
+                    <p class="text-xl">Найди все пары!</p>
+                </div>
+                <div class="grid grid-cols-4 gap-4" id="memoryGrid"></div>
+            `;
+            const grid = document.getElementById('memoryGrid');
+            
+            shuffledCards.forEach((card, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'game-card';
+                cardEl.dataset.index = index;
+                cardEl.dataset.id = card.id;
+                cardEl.innerHTML = `<div class="text-3xl">🛤️</div>`;
+                cardEl.onclick = () => flipMemoryCard(cardEl, card);
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function flipMemoryCard(cardEl, card) {
+            if (flippedCards.length >= 2 || cardEl.classList.contains('matched') || cardEl.classList.contains('selected')) return;
+            
+            cardEl.classList.add('selected');
+            cardEl.innerHTML = `<div class="text-2xl font-bold">${card.text}</div>`;
+            flippedCards.push({ el: cardEl, card });
+            
+            if (flippedCards.length === 2) {
+                const [first, second] = flippedCards;
+                
+                if (first.card.id === second.card.id && first.card.type !== second.card.type) {
+                    first.el.classList.add('matched');
+                    second.el.classList.add('matched');
+                    gameScore += 10;
+                    updateTotalScore(10);
+                    memoryMatchedPairs++;
+                    
+                    if (memoryMatchedPairs === wordData.length) {
+                        setTimeout(() => {
+                            alert(`🎉 Победа! Счёт: ${gameScore}`);
+                            closeGame();
+                        }, 500);
+                    }
+                } else {
+                    setTimeout(() => {
+                        first.el.classList.remove('selected');
+                        second.el.classList.remove('selected');
+                        first.el.innerHTML = `<div class="text-3xl">🛤️</div>`;
+                        second.el.innerHTML = `<div class="text-3xl">🛤️</div>`;
+                    }, 1000);
+                }
+                
+                flippedCards = [];
+                document.getElementById('gameScore').textContent = gameScore;
+            }
+        }
+
+        // SORTING Game
+        let selectedSorting = null;
+        let sortingMatchedCount = 0;
+
+        function initSorting(container) {
+            selectedSorting = null;
+            sortingMatchedCount = 0;
+            
+            const allParts = [];
+            const shuffledWords = shuffleArray([...wordData]);
+            shuffledWords.forEach((item, index) => {
+                allParts.push({ id: index, content: item.word, type: 'word' });
+                allParts.push({ id: index, content: item.definition, type: 'definition' });
+            });
+            
+            const shuffledParts = shuffleArray(allParts);
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">🎯</div>
+                    <p class="text-xl">Соедини слово с определением!</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4" id="sortingGrid"></div>
+            `;
+            const grid = document.getElementById('sortingGrid');
+            
+            shuffledParts.forEach((part, index) => {
+                const cardEl = document.createElement('div');
+                cardEl.className = 'game-card';
+                cardEl.dataset.id = part.id;
+                cardEl.dataset.type = part.type;
+                cardEl.innerHTML = `<div class="text-xl">${part.content}</div>`;
+                cardEl.onclick = () => selectSorting(cardEl, part);
+                grid.appendChild(cardEl);
+            });
+        }
+
+        function selectSorting(cardEl, part) {
+            if (cardEl.classList.contains('matched')) return;
+            
+            if (!selectedSorting) {
+                selectedSorting = { el: cardEl, part };
+                cardEl.classList.add('selected');
+            } else {
+                if (selectedSorting.part.id === part.id && selectedSorting.part.type !== part.type) {
+                    selectedSorting.el.classList.add('matched');
+                    cardEl.classList.add('matched');
+                    selectedSorting.el.classList.remove('selected');
+                    gameScore += 10;
+                    updateTotalScore(10);
+                    sortingMatchedCount++;
+                    document.getElementById('gameScore').textContent = gameScore;
+                    
+                    if (sortingMatchedCount === wordData.length) {
+                        setTimeout(() => {
+                            alert(`🎉 Победа! Счёт: ${gameScore}`);
+                            closeGame();
+                        }, 500);
+                    }
+                } else {
+                    selectedSorting.el.classList.remove('selected');
+                    cardEl.classList.add('wrong');
+                    setTimeout(() => {
+                        cardEl.classList.remove('wrong');
+                    }, 500);
+                }
+                selectedSorting = null;
+            }
+        }
+
+        // SPELLING Game
+        let currentSpellingIndex = 0;
+        let shuffledSpellingWords = [];
+
+        function initSpelling(container) {
+            currentSpellingIndex = 0;
+            shuffledSpellingWords = shuffleArray([...wordData]);
+            showSpellingWord(container);
+        }
+
+        function showSpellingWord(container) {
+            if (currentSpellingIndex >= shuffledSpellingWords.length) {
+                container.innerHTML = `
+                    <div class="text-center">
+                        <div class="game-illustration">🎉</div>
+                        <p class="text-2xl mb-4">Все слова собраны!</p>
+                        <p class="text-xl">Счёт: ${gameScore}</p>
+                        <button class="btn-primary mt-4" onclick="startGame('spelling')">Играть снова</button>
+                    </div>`;
+                return;
+            }
+            
+            const word = shuffledSpellingWords[currentSpellingIndex];
+            const shuffledLetters = shuffleArray(word.word.split(''));
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">✍️</div>
+                    <p class="text-xl">Раунд ${currentSpellingIndex + 1}/${shuffledSpellingWords.length}</p>
+                </div>
+                <p class="text-xl mb-4 text-center">Собери слово:</p>
+                <p class="text-gray-600 text-center mb-4 text-2xl">${word.translation}</p>
+                <div class="flex flex-wrap justify-center gap-2 mb-6" id="letterBank"></div>
+                <input type="text" id="spellingInput" class="border-2 border-purple-300 rounded-lg p-4 text-center text-2xl mb-4 w-full max-w-md" placeholder="Впиши слово здесь">
+                <button class="btn-primary" onclick="checkSpelling('${word.word}')">Проверить</button>
+            `;
+            
+            const letterBank = document.getElementById('letterBank');
+            shuffledLetters.forEach((letter) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-secondary';
+                btn.textContent = letter;
+                btn.onclick = () => {
+                    const input = document.getElementById('spellingInput');
+                    input.value += letter;
+                };
+                letterBank.appendChild(btn);
+            });
+        }
+
+        function checkSpelling(correctWord) {
+            const userInput = document.getElementById('spellingInput').value.toLowerCase().trim();
+            
+            if (userInput === correctWord.toLowerCase()) {
+                gameScore += 15;
+                updateTotalScore(15);
+                currentSpellingIndex++;
+                gameRound = currentSpellingIndex + 1;
+                document.getElementById('gameRound').textContent = gameRound;
+                document.getElementById('gameScore').textContent = gameScore;
+                setTimeout(() => showSpellingWord(document.getElementById('gameContent')), 500);
+            } else {
+                document.getElementById('spellingInput').classList.add('border-red-500');
+                updateTotalScore(-5);
+                setTimeout(() => {
+                    document.getElementById('spellingInput').classList.remove('border-red-500');
+                }, 500);
+            }
+        }
+
+        // SENTENCES Game
+        let currentSentenceIndex = 0;
+        let shuffledSentenceQuestions = [];
+
+        function initSentences(container) {
+            currentSentenceIndex = 0;
+            shuffledSentenceQuestions = shuffleArray([...sentenceQuestionsBase]);
+            showSentenceQuestion(container);
+        }
+
+        function showSentenceQuestion(container) {
+            if (currentSentenceIndex >= shuffledSentenceQuestions.length) {
+                container.innerHTML = `
+                    <div class="text-center">
+                        <div class="game-illustration">🎉</div>
+                        <p class="text-2xl mb-4">Все предложения завершены!</p>
+                        <p class="text-xl">Счёт: ${gameScore}</p>
+                        <button class="btn-primary mt-4" onclick="startGame('sentences')">Играть снова</button>
+                    </div>`;
+                return;
+            }
+            
+            const q = shuffledSentenceQuestions[currentSentenceIndex];
+            const options = shuffleArray(['way', 'road', 'path', 'track', 'route']);
+            
+            container.innerHTML = `
+                <div class="text-center mb-4">
+                    <div class="game-illustration">${q.illustration}</div>
+                    <p class="text-xl">Раунд ${currentSentenceIndex + 1}/${shuffledSentenceQuestions.length}</p>
+                </div>
+                <p class="text-xl mb-4 text-center">Вставь правильное слово:</p>
+                <p class="text-2xl text-center mb-6">${q.sentence.replace('___', '<span class="fill-blank">___</span>')}</p>
+                <div class="grid grid-cols-2 gap-4" id="sentenceOptions"></div>
+            `;
+            
+            const optionsDiv = document.getElementById('sentenceOptions');
+            options.forEach((option) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-secondary';
+                btn.textContent = option;
+                btn.onclick = () => checkSentenceAnswer(option, q.answer);
+                optionsDiv.appendChild(btn);
+            });
+        }
+
+        function checkSentenceAnswer(selected, correct) {
+            if (selected === correct) {
+                gameScore += 10;
+                updateTotalScore(10);
+            } else {
+                updateTotalScore(-5);
+            }
+            document.getElementById('gameScore').textContent = gameScore;
+            currentSentenceIndex++;
+            gameRound = currentSentenceIndex + 1;
+            document.getElementById('gameRound').textContent = gameRound;
+            setTimeout(() => showSentenceQuestion(document.getElementById('gameContent')), 500);
+        }
+
+        // Initialize
+        createPetals();
+    </script>
+</body>
+</html>
+
